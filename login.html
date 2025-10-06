@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Signup - Brew Bliss Café</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: url("/planebg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+    }
+
+    header {
+      background-color: rgba(222, 196, 154, 0.7);
+      padding: 10px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #905006;
+    }
+
+    table {
+      width: 100%;
+      padding: 10px;
+    }
+
+    td {
+      vertical-align: middle;
+      padding: 0 10px;
+    }
+
+    a {
+      color: #905006;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    h2 {
+      font-size: 28px;
+      border-bottom: 2px solid #613605;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .form-container {
+      background-color: rgba(222, 196, 154, 0.7);
+      width: 50%;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #905006;
+      border-radius: 5px;
+      font-family: Georgia, serif;
+    }
+
+    button {
+      background-color: #905006;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #6c3e02;
+    }
+
+    .switch-link {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <table>
+      <tr>
+        <td align="left">
+          <img src="/logo.png" height="70px" width="70px" alt="Logo">
+        </td>
+        <td align="center">
+          <h1>Brew Bliss Café</h1>
+        </td>
+        <td align="right">
+          <a href="index.html">Home</a>
+        </td>
+      </tr>
+    </table>
+  </header>
+
+  <main>
+    <h2>Login / Signup</h2>
+    <div class="form-container">
+      <form>
+  <label for="username">Username or Email:</label>
+  <input type="email" id="username" name="username" required placeholder="Enter your email id">
+
+  <label for="phone">Phone Number:</label>
+  <input type="tel" id="phone" name="phone" required placeholder="Enter 10-digit number"
+         pattern="[0-9]{10}" maxlength="10">
+
+         <label for="password">Password:</label>
+<div style="position: relative;">
+  <input type="password" id="password" name="password" required
+         placeholder="Password must be 8-16 characters and include at least 1 uppercase letter, 1 lowercase letter, and 1 number."
+         minlength="8" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,16}" maxlength="16"
+         style="padding-right: 10px;">
+  <i class="fa fa-eye" onclick="togglePassword()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #905006;"></i>
+</div>
+
+  <label for="password"> confirm Password:</label>
+  <input type="password" id="password" name=" confirm password" required
+         placeholder="Password must be 8-16 characters and include at least 1 uppercase letter, 1 lowercase letter, and 1 number."
+         minlength="8" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,16}" maxlength="16" title="please match the password">
+
+
+  <button type="submit">Login</button>
+
+  <div class="switch-link">
+    Don’t have an account? <a href="#">Sign up here</a>
+  </div>
+</form>
+
+    </div>
+  </main>
+  <script>
+  function togglePassword() {
+    const pwd = document.getElementById("password");
+    const icon = event.target;
+    if (pwd.type === "password") {
+      pwd.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      pwd.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  }
+</script>
+
+</body>
+</html>

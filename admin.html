@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Brew Bliss Café</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: url("/planebg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+    }
+
+    header {
+      background-color: rgba(222, 196, 154, 0.7);
+      padding: 10px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #905006;
+    }
+
+    table {
+      width: 100%;
+      padding: 10px;
+    }
+
+    td {
+      vertical-align: middle;
+      padding: 0 10px;
+    }
+
+    a {
+      color: #905006;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    h2 {
+      font-size: 28px;
+      border-bottom: 2px solid #613605;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .admin-box, .login-box {
+      background-color: rgba(222, 196, 154, 0.421);
+      width: 20%;
+      margin: 30px auto;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+      font-size: 18px;
+      text-align:center;
+    }
+
+    .admin-box, .admin-box {
+      background-color: rgba(222, 196, 154, 0.421);
+      width: 80%;
+      margin: 30px auto;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+      font-size: 18px;
+      text-align:center;
+    }
+    .login-box input {
+      margin: 10px;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #905006;
+    }
+
+    .login-box button {
+      background-color: #905006;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .section h3 {
+      color: #613605;
+      margin-bottom: 10px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid #905006;
+      padding: 8px;
+      text-align: center;
+    }
+
+    table.data-table th {
+      background-color: #dcbf9e;
+      color: #4b2c06;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <table>
+    <tr>
+      <td align="left">
+        <img src="/logo.png" width="50" alt="Logo">
+      </td>
+      <td align="center">
+        <h1>Brew Bliss Café</h1>
+      </td>
+      <td align="right">
+        <a href="index.html">Home</a>
+      </td>
+    </tr>
+  </table>
+</header>
+
+<main>
+
+  <!-- Login Form -->
+  <div class="login-box" id="loginBox">
+    <h2>Admin Login</h2>
+    <br>
+    <p>enter you admin username: </p><input type="text" id="username" placeholder="Username" ><br>
+    <p>enter the password: </p><input type="password" id="password" placeholder="Password"><br>
+    <button onclick="validateLogin()">Login</button>
+    <p id="error" style="color: red;"></p>
+  </div>
+
+
+  <!-- Admin Panel -->
+  <div class="admin-box" id="adminPanel" style="display: none;">
+    <h2>Admin Control Panel</h2>
+    <p>Welcome, Admin! Manage everything below:</p>
+
+    <!-- Top Selling Items -->
+    <div class="section">
+      <h3>🏆 Top-Selling Items</h3>
+      <table class="data-table">
+        <tr><th>Item</th><th>Price</th><th>Sold</th></tr>
+        <tr><td>Caramel Latte</td><td>₹180</td><td>215</td></tr>
+        <tr><td>Hazelnut Cold Brew</td><td>₹150</td><td>190</td></tr>
+        <tr><td>Espresso</td><td>₹120</td><td>175</td></tr>
+      </table>
+    </div>
+
+    <!-- Menu Management -->
+    <div class="section">
+      <h3>📋 Menu Management</h3>
+      <table class="data-table">
+        <tr><th>Item</th><th>Category</th><th>Price</th></tr>
+        <tr><td>Vanilla Frappe</td><td>Beverage</td><td>₹160</td></tr>
+        <tr><td>Cheese Sandwich</td><td>Snack</td><td>₹100</td></tr>
+        <tr><td>Muffin</td><td>Dessert</td><td>₹80</td></tr>
+      </table>
+    </div>
+
+    <!-- Orders -->
+    <div class="section">
+      <h3>📦 Recent Orders</h3>
+      <table class="data-table">
+        <tr><th>Order ID</th><th>Item</th><th>Qty</th><th>Status</th></tr>
+        <tr><td>#00124</td><td>Espresso</td><td>2</td><td>Delivered</td></tr>
+        <tr><td>#00125</td><td>Frappe</td><td>1</td><td>Pending</td></tr>
+        <tr><td>#00126</td><td>Latte</td><td>3</td><td>Out for delivery</td></tr>
+      </table>
+    </div>
+
+    <!-- Delivery Status -->
+    <div class="section">
+      <h3>🚚 Delivery Overview</h3>
+      <table class="data-table">
+        <tr><th>Delivery ID</th><th>Address</th><th>Status</th></tr>
+        <tr><td>D102</td><td>Sector 21, Gandhinagar</td><td>Out for delivery</td></tr>
+        <tr><td>D103</td><td>Adalaj, Ahmedabad</td><td>Delivered</td></tr>
+        <tr><td>D104</td><td>Infocity, Gandhinagar</td><td>Pending</td></tr>
+      </table>
+    </div>
+
+    <!-- Worker Info -->
+    <div class="section">
+      <h3>👨‍🍳 Workers / Staff</h3>
+      <table class="data-table">
+        <tr><th>Name</th><th>Role</th><th>Shift</th></tr>
+        <tr><td>Ravi Sharma</td><td>Barista</td><td>Morning</td></tr>
+        <tr><td>Priya Mehta</td><td>Chef</td><td>Evening</td></tr>
+        <tr><td>Arjun Patel</td><td>Delivery</td><td>Flexible</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+  function validateLogin() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    // Demo credentials
+    if (user === "admin" && pass === "1234") {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+    } else {
+      document.getElementById("error").innerText = "Invalid credentials!";
+    }
+  }
+</script>
+
+</body>
+</html>

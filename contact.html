@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us - Brew Bliss Café</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: url("/planebg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+    }
+
+    header {
+      background-color: rgba(222, 196, 154, 0.7);
+      padding: 10px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #905006;
+    }
+
+    table {
+      width: 100%;
+      padding: 10px;
+    }
+
+    td {
+      vertical-align: middle;
+      padding: 0 10px;
+    }
+
+    a {
+      color: #905006;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    h2 {
+      font-size: 28px;
+      border-bottom: 2px solid #613605;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    p {
+      font-size: 20px;
+      margin-top: 20px;
+      line-height: 1.8;
+    }
+
+    .contact-box {
+      background-color: rgba(222, 196, 154, 0.7);
+      width: 50%;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Slider styles */
+    .slider-wrapper {
+      margin-top: 20px;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .slider-container img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .slider-container img.active {
+      display: block;
+    }
+
+    .dots-container {
+      text-align: center;
+      margin-top: 10px;
+      z-index: 5;
+    }
+
+    .dot {
+      height: 12px;
+      width: 12px;
+      margin: 0 5px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .dot.active {
+      background-color: #905006;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <table>
+      <tr>
+        <td align="left">
+          <img src="/logo.png" height="70px" width="70px" alt="Logo">
+        </td>
+        <td align="center">
+          <h1>Brew Bliss Café</h1>
+        </td>
+        <td align="right">
+          <a href="index.html">Home</a>
+        </td>
+      </tr>
+    </table>
+  </header>
+
+  <!-- Image Slider -->
+  <div class="slider-wrapper">
+    <div class="slider-container">
+      <img src="/slider1.png" class="active" alt="Slide 1">
+      <img src="/slider2.png" alt="Slide 2">
+      <img src="/slider3.png" alt="Slide 3">
+    </div>
+
+    <!-- Dots -->
+    <div class="dots-container">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+      <p>
+        <strong>Email:</strong> contact@brewbliss.com<br>
+        <strong>Phone:</strong> +91-9876543210<br>
+        <strong>Location:</strong> 123 Café Street, Mumbai, India<br>
+        <strong>Click for the map view:</strong>
+        <a href="https://www.google.com/maps/place/Charusat+Campus+Main+Gate+1/@22.597797,72.8188851,17z/data=!3m1!4b1!4m6!3m5!1s0x395e5100385a4387:0x809a8dee1ce7d96e!8m2!3d22.597797!4d72.82146!16s%2Fg%2F11ldkvmk9_?entry=ttu">
+          <i class="fa-solid fa-location-dot"></i>
+        </a>
+        <br><br><br>
+        <strong>Spill the beans! How was your experience?:</strong><br>
+        Stir in your suggestions—we're listening:
+        <a href="/feedback.html"><i class="fa-solid fa-comments"></i></a>
+      </p>
+    </div>
+  </main>
+
+  <!-- JavaScript for Slider -->
+  <script>
+    const slides = document.querySelectorAll('.slider-container img');
+    const dots = document.querySelectorAll('.dot');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        dots[i].classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+          dots[i].classList.add('active');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      showSlide(currentSlide);
+    }
+
+    setInterval(nextSlide, 3000);
+  </script>
+
+</body>
+</html>

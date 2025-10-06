@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Brew Bliss Café</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: url("/aboutusbackground.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #996010;
+    }
+
+    header {
+      background-color: rgba(222, 196, 154, 0.7);
+      padding: 10px 0;
+    }
+
+    header table {
+      width: 100%;
+      color: #996010;
+    }
+
+    header img {
+      height: 70px;
+      width: 70px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    header a {
+      color: #996010;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      padding: 5px 10px;
+      background-color: #da8c1f;
+      color: #000;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+    main {
+      padding: 40px;
+      background-color: rgba(222, 196, 154, 0.7);
+      max-width: 700px;
+      margin: 40px auto;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    h2 {
+      font-size: 2em;
+      border-bottom: 2px solid #996010;
+      padding-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* FAQ Styles */
+    .faq {
+      margin-top: 40px;
+    }
+
+    .faq-item {
+      margin-bottom: 10px;
+    }
+
+    .faq-question {
+      width: 100%;
+      background-color:  #c7944c6f;
+      color: #000;
+      font-weight: bold;
+      padding: 12px;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1em;
+      border-radius: 8px;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 10px;
+      background-color: #fff7e6;
+      border-left: 3px solid #c7944c6f;
+      border-radius: 0 0 8px 8px;
+      margin-top: -5px;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <table>
+      <tr>
+        <td align="left"><img src="/logo.png" height="10" alt="Logo"></td>
+        <td align="center"><h1>Brew Bliss Café</h1></td>
+        <td align="right"><a href="index.html">Home</a></td>
+      </tr>
+    </table>
+  </header>
+
+  <main>
+    <h2>About Us</h2>
+    <p>Established in 2020, Brew Bliss Café is a locally-owned coffee shop with a passion for quality and community warmth.</p>
+    <p>Welcome to Brew Bliss, where every cup tells a story. Our cozy cafe is a haven for coffee lovers, foodies, and friends gathering to share laughter and memories. With a passion for serving quality brews and delicious eats, our team is dedicated to making your experience warm and inviting. Come taste the difference!</p>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">What are your opening hours?</button>
+        <div class="faq-answer">
+          <p>We are open every day from 8 AM to 10 PM.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Do you offer home delivery?</button>
+        <div class="faq-answer">
+          <p>Yes, we offer home delivery through popular food delivery apps like Zomato and Swiggy.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Are there vegan or gluten-free options?</button>
+        <div class="faq-answer">
+          <p>Yes! We offer a variety of vegan and gluten-free dishes and beverages.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Can I host a private event at the café?</button>
+        <div class="faq-answer">
+          <p>Absolutely! We host private parties and events. Please contact us in advance for bookings.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FAQ Toggle Script -->
+  <script>
+    const faqButtons = document.querySelectorAll(".faq-question");
+    faqButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const answer = button.nextElementSibling;
+        const isOpen = answer.style.display === "block";
+        document.querySelectorAll(".faq-answer").forEach(a => a.style.display = "none");
+        answer.style.display = isOpen ? "none" : "block";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student & Event Dashboard</title>
+    <style>
+       
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #bab085;
+            color: #e1ddc5;
+        }
+
+        header {
+            background-color: #685c1a;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #9c8b71cf;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: black;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #857b4e;
+            border: 1px solid #736c6c91;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: white;
+        }
+
+        .card p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .card strong {
+            color: #e0dbdb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: #685c1a;
+            color: white;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Student & Event Dashboard</h1>
+    </header>
+
+    <main>
+        <section id="students-section">
+            <h2>Student Profiles</h2>
+            <div id="student-list" class="card-container">
+                </div>
+        </section>
+
+        <section id="events-section">
+            <h2>Upcoming Events</h2>
+            <div id="event-list" class="card-container">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dynamic Data Display</p>
+    </footer>
+
+    <script>
+        /* --- script.js content starts here --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. JSON Data (Embedded Example)
+            // In a real application, you might fetch this from an API or a file.
+            const jsonData = {
+                "students": [
+                    {
+                        "id": "S001",
+                        "name": "Alice Smith",
+                        "email": "alice.s@example.com",
+                        "major": "Computer Science",
+                        "year": 3
+                    },
+                    {
+                        "id": "S002",
+                        "name": "Bob Johnson",
+                        "email": "bob.j@example.com",
+                        "major": "Electrical Engineering",
+                        "year": 2
+                    },
+                    {
+                        "id": "S003",
+                        "name": "Charlie Brown",
+                        "email": "charlie.b@example.com",
+                        "major": "Mathematics",
+                        "year": 4
+                    },
+                    {
+                        "id": "S004",
+                        "name": "Diana Prince",
+                        "email": "diana.p@example.com",
+                        "major": "Physics",
+                        "year": 1
+                    }
+                ],
+                "events": [
+                    {
+                        "id": "E001",
+                        "name": "Tech Innovation Summit",
+                        "date": "2025-09-15",
+                        "time": "10:00 AM",
+                        "location": "Auditorium A",
+                        "description": "An annual summit showcasing the latest in technology."
+                    },
+                    {
+                        "id": "E002",
+                        "name": "Career Fair 2025",
+                        "date": "2025-10-01",
+                        "time": "09:00 AM",
+                        "location": "Gymnasium",
+                        "description": "Connect with leading companies for internships and jobs."
+                    },
+                    {
+                        "id": "E003",
+                        "name": "Guest Lecture: AI in Healthcare",
+                        "date": "2025-10-20",
+                        "time": "02:00 PM",
+                        "location": "Lecture Hall 3",
+                        "description": "Insights from a renowned AI expert on its application in healthcare."
+                    },
+                    {
+                        "id": "E004",
+                        "name": "Annual Sports Day",
+                        "date": "2025-11-05",
+                        "time": "08:30 AM",
+                        "location": "Sports Complex",
+                        "description": "A day of fun and competitive sports for all students."
+                    }
+                ]
+            };
+            const studentListDiv = document.getElementById('student-list');
+            const eventListDiv = document.getElementById('event-list');
+
+           
+            function displayStudents(students) {
+                if (!students || students.length === 0) {
+                    studentListDiv.innerHTML = '<p>No student profiles available.</p>';
+                    return;
+                }
+                studentListDiv.innerHTML = ''; // Clear previous content
+
+                students.forEach(student => {
+                    const studentCard = document.createElement('div');
+                    studentCard.classList.add('card', 'student-card'); // Add classes for styling
+
+                    studentCard.innerHTML = `
+                        <h3>${student.name}</h3>
+                        <p><strong>ID:</strong> ${student.id}</p>
+                        <p><strong>Email:</strong> ${student.email}</p>
+                        <p><strong>Major:</strong> ${student.major}</p>
+                        <p><strong>Year:</strong> ${student.year}</p>
+                    `;
+                    studentListDiv.appendChild(studentCard);
+                });
+            }
+
+            // 4. Function to Display Events
+            function displayEvents(events) {
+                if (!events || events.length === 0) {
+                    eventListDiv.innerHTML = '<p>No upcoming events.</p>';
+                    return;
+                }
+                eventListDiv.innerHTML = ''; // Clear previous content
+
+                events.forEach(event => {
+                    const eventCard = document.createElement('div');
+                    eventCard.classList.add('card', 'event-card'); // Add classes for styling
+
+                    eventCard.innerHTML = `
+                        <h3>${event.name}</h3>
+                        <p><strong>Date:</strong> ${event.date}</p>
+                        <p><strong>Time:</strong> ${event.time}</p>
+                        <p><strong>Location:</strong> ${event.location}</p>
+                        <p><strong>Description:</strong> ${event.description}</p>
+                    `;
+                    eventListDiv.appendChild(eventCard);
+                });
+            }
+
+            // 5. Initialize Display
+            // Option A: Use embedded JSON data directly (currently active)
+            if (jsonData.students) {
+                displayStudents(jsonData.students);
+            }
+            if (jsonData.events) {
+                displayEvents(jsonData.events);
+            }
+
+            // Option B: Fetch JSON from a file (uncomment to use)
+            /*
+            fetchJsonData('data.json').then(data => {
+                if (data) {
+                    if (data.students) {
+                        displayStudents(data.students);
+                    }
+                    if (data.events) {
+                        displayEvents(data.events);
+                    }
+                }
+            });
+            */
+        });
+        
+    </script>
+</body>
+</html>

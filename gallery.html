@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery - Brew Bliss Café</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: url("/planebg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #070200;
+    }
+
+    header {
+      background-color: rgba(222, 196, 154, 0.7);
+      padding: 10px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color:  #996010;
+    }
+
+    table {
+      width: 100%;
+      padding: 10px;
+    }
+
+    td {
+      vertical-align: middle;
+      padding: 0 10px;
+    }
+
+    a {
+      color:  #996010;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      text-align: center;
+      margin-top: 50px;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: 28px;
+      border-bottom: 2px solid #905006;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-top: 15px;
+      margin-bottom: 30px;
+    }
+
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto 50px;
+    }
+
+    .gallery-container img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-container img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <table>
+      <tr>
+        <td align="left"><img src="/logo.png"  height= "70px"
+      width=" 70px"; alt="Logo"></td>
+        <td align="center"><h1>Brew Bliss Café</h1></td>
+        <td align="right">
+          <a href="index.html">Home</a> 
+          
+        </td>
+      </tr>
+    </table>
+  </header>
+
+  <main>
+    <h2>Gallery</h2>
+    <p>Photos of our cozy space, delicious drinks, and happy customers.</p>
+
+    <div class="gallery-container">
+      <img src="https://i.pinimg.com/736x/c1/97/31/c19731b53c08b6c289a37326ce4ed158.jpg" alt="Interior 1">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhDj_udvUxzyObGqPVOZbvUpdVKWelrLTHVw&s" alt="Coffee Cup">
+      <img src="https://www.scbeverage.com/wp-content/uploads/2021/09/what-customers-want-in-a-coffee-shop.jpg" alt="Customer Smiling">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl7hF2yDO2CQ1_8fVOFL6W3CMh4edqiw1Nxw&s" alt="Barista at Work">
+      <img src="https://images.pexels.com/photos/16021268/pexels-photo-16021268.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Drinks Display">
+      <img src="https://images.stockcake.com/public/4/6/9/4690e2c0-2f39-42ac-81fb-379c56303cb5_large/cozy-cafe-scene-stockcake.jpg" alt="Cozy Seating">
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback - Brew Bliss Café</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: url("/planebg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+    }
+
+    header {
+      background-color: rgba(222, 196, 154, 0.7);
+      padding: 10px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #905006;
+    }
+
+    table {
+      width: 100%;
+      padding: 10px;
+    }
+
+    td {
+      vertical-align: middle;
+      padding: 0 10px;
+    }
+
+    a {
+      color: #905006;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    h2 {
+      font-size: 28px;
+      border-bottom: 2px solid #613605;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .feedback-box {
+      background-color: rgba(222, 196, 154, 0.7);
+      width: 50%;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #905006;
+      border-radius: 5px;
+      font-family: Georgia, serif;
+    }
+
+    button {
+      background-color: #905006;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #6c3e02;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <table>
+      <tr>
+        <td align="left">
+          <img src="/logo.png" height="70px" width="70px" alt="Logo">
+        </td>
+        <td align="center">
+          <h1>Brew Bliss Café</h1>
+        </td>
+        <td align="right">
+          <a href="index.html">Home</a>
+        </td>
+        <td align="left">
+          <a href="/contact.html">Back</a> 
+        </td>
+      </tr>
+    </table>
+  </header>
+
+  <main>
+    <h2>Feedback</h2>
+    <div class="feedback-box">
+      <form>
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required placeholder="your good name">
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required placeholder="enter your email id">
+
+        <label for="message">Your Feedback:</label>
+        <textarea id="message" name="message" rows="6" required placeholder="Your feedback is the secret ingredient to our perfect blend."></textarea>
+
+        <button type="submit">Submit Feedback</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
